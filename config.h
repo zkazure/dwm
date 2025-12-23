@@ -74,6 +74,7 @@ static const char *brupcmd[]   = { "brightnessctl", "set", "5%+", NULL };
 static const char *vodowncmd[] = { "pactl", "set-sink-volume","@DEFAULT_SINK@", "-5%", NULL };
 static const char *voupcmd[]   = { "pactl", "set-sink-volume","@DEFAULT_SINK@", "+5%", NULL };
 static const char *vomutecmd[] = { "pactl", "set-sink-mute", "@DEFAULT_SINK@", "toggle", NULL };
+static const char *screenoff[] = { "slock", NULL };
 
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
@@ -104,6 +105,7 @@ static const Key keys[] = {
 	{ MODKEY|ShiftMask,             XK_minus,  spawn,          {.v = vodowncmd } },
 	{ MODKEY|ShiftMask,             XK_equal,  spawn,          {.v = voupcmd } },
     { MODKEY|ShiftMask,             XK_m,      spawn,          {.v = vomutecmd } },
+    { MODKEY|ShiftMask,             XK_l,      spawn,          {.v = screenoff } },
 	{ MODKEY,                       XK_comma,  focusmon,       {.i = -1 } },
 	{ MODKEY,                       XK_period, focusmon,       {.i = +1 } },
 	{ MODKEY|ShiftMask,             XK_comma,  tagmon,         {.i = -1 } },
